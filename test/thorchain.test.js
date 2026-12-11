@@ -148,7 +148,7 @@ test("an empty answer from the first host is checked against the second", async 
     asked.push(url);
     return new Response(JSON.stringify(asked.length === 1 ? { actions: [], count: "0" } : load("swap-success")), { status: 200 });
   };
-  const o = await fetchThorchain(SWAP, fetchImpl);
+  const o = await fetchThorchain(SWAP, fetchImpl, { hosts: ["https://a.example/midgard", "https://b.example/midgard"] });
   assert.equal(asked.length, 2);
   assert.equal(o.state, "done");
 });

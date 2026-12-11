@@ -5,7 +5,7 @@
 
 import { request } from "../net.js";
 
-const MIDGARD = ["https://gateway.liquify.com/chain/thorchain_midgard", "https://midgard.ninerealms.com"];
+const MIDGARD = ["https://gateway.liquify.com/chain/thorchain_midgard"];
 // THORNode (THORChain's own node API), asked only to confirm a "pending" answer. Same gateway host as Midgard, so the
 // page's connect-src already allows it.
 const THORNODE = ["https://gateway.liquify.com/chain/thorchain_api"];
@@ -138,9 +138,9 @@ async function fetchThornodeStatus(txid, fetchImpl, timeoutMs) {
 
 /** Ask Midgard about one txid (only the txid is sent). An empty answer is checked with the next host, which may be
  * further along; every host failing is "busy", never "not seen". A pending answer is checked with THORNode. */
-export async function fetchThorchain(txid, fetchImpl = fetch, { timeoutMs } = {}) {
+export async function fetchThorchain(txid, fetchImpl = fetch, { timeoutMs, hosts = MIDGARD } = {}) {
   let notSeen = null;
-  for (const host of MIDGARD) {
+  for (const host of hosts) {
     try {
       const res = await request(fetchImpl, `${host}/v2/actions?txid=${txid.toUpperCase()}`, timeoutMs);
       if (!res.ok) continue;
