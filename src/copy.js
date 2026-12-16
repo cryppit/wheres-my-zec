@@ -64,7 +64,7 @@ export function describe(v, ctx) {
     case "transparent-only":
       return {
         title: "No shielded pool received value",
-        lines: [`This transaction paid ${v.outputs} transparent output${v.outputs === 1 ? "" : "s"}. Your wallet will show whether one of them was yours.`],
+        lines: [`This transaction paid ${v.outputs} transparent output${v.outputs === 1 ? "" : "s"}${v.pqOutputs ? (v.outputs === 1 ? ", a post-quantum one (NU8)" : `, ${v.pqOutputs} of them post-quantum (NU8)`) : ""}. Your wallet will show whether one of them was yours.`],
       };
     case "not-paid": {
       const lines = {

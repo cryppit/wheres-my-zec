@@ -47,7 +47,10 @@ export function judge(tx, addr) {
   if (unclear.length > 0) return { kind: "unclear", pools: unclear };
 
   if (tx.height === null) return { kind: "mempool" };
-  if (addr === null) return { kind: "transparent-only", outputs: tx.outputs.length };
+  if (addr === null) {
+    const pq = tx.outputs.filter((o) => o.pq).length;
+    return { kind: "transparent-only", outputs: tx.outputs.length, ...(pq > 0 ? { pqOutputs: pq } : {}) };
+  }
   const movedShielded = tx.pools.some((p) => p.actions > 0) || tx.unknownBundles.length > 0;
   if (!movedShielded) return { kind: "not-paid", reason: "no-match" };
   return { kind: "not-paid", reason: hasShieldedReceiver(addr) ? "pool-mismatch" : "transparent-address" };

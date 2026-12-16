@@ -1,0 +1,106 @@
+{
+ "txid": "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c",
+ "raw": {
+  "data": {
+   "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c": {
+    "raw_transaction": "(omitted: the tools read only the decoded form)",
+    "decoded_raw_transaction": {
+     "txid": "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c",
+     "authdigest": "",
+     "size": 8034,
+     "overwintered": true,
+     "version": 7,
+     "versiongroupid": "8787a320",
+     "locktime": 0,
+     "expiryheight": 4750142,
+     "hex": "(omitted)",
+     "vin": [],
+     "vout": [
+      {
+       "value": 0.05,
+       "valueZat": 5000000,
+       "n": 0,
+       "scriptPubKey": {
+        "asm": "",
+        "hex": "76a914b3304400de9749416a9b8a2ce17e858b3658d57988ac",
+        "reqSigs": 1,
+        "type": "pubkeyhash",
+        "addresses": [
+         "t1aD4nED8ovq5twRLcMraYAer5aZzLJVDTs"
+        ]
+       }
+      }
+     ],
+     "pqvin": [
+      {
+       "txid": "50328e0af60f6b5d46538c11ce8986046e49c468b736a78f6a96037cc69a5e55",
+       "vout": 1,
+       "scriptSig": {
+        "asm": "",
+        "hex": ""
+       },
+       "sequence": 4294967295
+      }
+     ],
+     "pqvout": [
+      {
+       "value": 0.44455,
+       "valueZat": 44455000,
+       "n": 1,
+       "parameterSet": "bonsai",
+       "format": 0,
+       "scheme": 1,
+       "commitment": "9c76f15b88e50631ee98f648a09bb984182a2ba42a7e2ee79ea9d05d49047b94"
+      }
+     ],
+     "vShieldedSpend": [],
+     "vShieldedOutput": [],
+     "vjoinsplit": [],
+     "valueBalance": 0,
+     "valueBalanceZat": 0,
+     "valuePoolDeltas": [
+      {
+       "bundleType": 0,
+       "bundleVariant": 0,
+       "value": 0.0001,
+       "valueZat": 10000
+      },
+      {
+       "bundleType": 5,
+       "bundleVariant": 0,
+       "value": -0.0001,
+       "valueZat": -10000
+      }
+     ]
+    }
+   }
+  },
+  "context": {
+   "code": 200
+  }
+ },
+ "dashboard": {
+  "data": {
+   "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c": {
+    "transaction": {
+     "block_id": 3685010,
+     "time": "2026-12-17 03:45:00",
+     "is_coinbase": false,
+     "hash": "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c"
+    },
+    "inputs": [],
+    "outputs": [
+     {
+      "recipient": "t1aD4nED8ovq5twRLcMraYAer5aZzLJVDTs",
+      "value": 5000000,
+      "index": 0
+     }
+    ]
+   }
+  },
+  "context": {
+   "code": 200
+  }
+ },
+ "_note": "Real Zcash Testnet v7 transaction (zcash-digest-oracle vectors/testnet_pq.json), decoded as Zebra serializes v7 (zebra-rpc transaction.rs, main, 16 Dec 2026); transparent addresses re-encoded with Mainnet prefixes; height and time are placeholders. Not a Blockchair recording: Blockchair has no Zcash Testnet."
+}

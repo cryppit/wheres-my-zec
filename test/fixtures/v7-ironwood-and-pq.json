@@ -1,0 +1,119 @@
+{
+ "txid": "c2d917cfa3e5c93a9ac0ffb8358726794fe7325724050000df8331da62d82f20",
+ "raw": {
+  "data": {
+   "c2d917cfa3e5c93a9ac0ffb8358726794fe7325724050000df8331da62d82f20": {
+    "raw_transaction": "(omitted: the tools read only the decoded form)",
+    "decoded_raw_transaction": {
+     "txid": "c2d917cfa3e5c93a9ac0ffb8358726794fe7325724050000df8331da62d82f20",
+     "authdigest": "",
+     "size": 17159,
+     "overwintered": true,
+     "version": 7,
+     "versiongroupid": "8787a320",
+     "locktime": 0,
+     "expiryheight": 4750204,
+     "hex": "(omitted)",
+     "vin": [],
+     "vout": [],
+     "pqvin": [
+      {
+       "txid": "f43f738cf6d7745d88aab6a92568c34cd8444f2fc4776ff50aa878c5e7d05c6c",
+       "vout": 1,
+       "scriptSig": {
+        "asm": "",
+        "hex": ""
+       },
+       "sequence": 4294967295
+      }
+     ],
+     "pqvout": [
+      {
+       "value": 0.39443,
+       "valueZat": 39443000,
+       "n": 0,
+       "parameterSet": "bonsai",
+       "format": 0,
+       "scheme": 1,
+       "commitment": "9c76f15b88e50631ee98f648a09bb984182a2ba42a7e2ee79ea9d05d49047b94"
+      }
+     ],
+     "vShieldedSpend": [],
+     "vShieldedOutput": [],
+     "vjoinsplit": [],
+     "valueBalance": 0,
+     "valueBalanceZat": 0,
+     "ironwood": {
+      "actions": [
+       {
+        "cv": "e82088fc5f5dd5448ffa5907712f2eb2ea855727dae2bb7e539182271e34c827",
+        "nullifier": "57962eff5dcca4e478d026ae435df90871c5b24b96819ee4e2ca9196bbd72c21",
+        "rk": "dc6a9caf12d42f106e5a884af1470f6c5dc767a387576f91a49d98d4c54d1f35",
+        "cmx": "318869e5680bad30e3fc7e276bb0d80bf9ec9a02a16346f9de54904a9f7ed70c",
+        "ephemeralKey": "8e9e63c1df581f31acef1d21e1fbd0e9475d1964fc83f2882603593e521cd021",
+        "encCiphertext": "(omitted)",
+        "outCiphertext": "(omitted)"
+       },
+       {
+        "cv": "2d3b2cf95491e54014216adc61088a0454e9c0fb388b991b1b50192535584317",
+        "nullifier": "d41ab62351e9b1ef9c908f2f58b0aa35eb923acca4bf95c4655e469a12cef505",
+        "rk": "930fcb85a0eed9f68bec7261e12879b00d21304d3e633409bbd29542d07be534",
+        "cmx": "0561c4686ee478a80b23b0e3132fc2a74655e8bed8de3ef4268f65836826310c",
+        "ephemeralKey": "2537c5437f721903ffa500ae90331efc614c35eed92daca0301c73a2c64e8ba8",
+        "encCiphertext": "(omitted)",
+        "outCiphertext": "(omitted)"
+       }
+      ],
+      "valueBalance": -0.05,
+      "valueBalanceZat": -5000000,
+      "flags": {
+       "enableSpends": true,
+       "enableOutputs": true
+      }
+     },
+     "valuePoolDeltas": [
+      {
+       "bundleType": 0,
+       "bundleVariant": 0,
+       "value": 0.05012,
+       "valueZat": 5012000
+      },
+      {
+       "bundleType": 4,
+       "bundleVariant": 0,
+       "value": -0.05,
+       "valueZat": -5000000
+      },
+      {
+       "bundleType": 5,
+       "bundleVariant": 0,
+       "value": -0.00012,
+       "valueZat": -12000
+      }
+     ]
+    }
+   }
+  },
+  "context": {
+   "code": 200
+  }
+ },
+ "dashboard": {
+  "data": {
+   "c2d917cfa3e5c93a9ac0ffb8358726794fe7325724050000df8331da62d82f20": {
+    "transaction": {
+     "block_id": 3685010,
+     "time": "2026-12-17 03:45:00",
+     "is_coinbase": false,
+     "hash": "c2d917cfa3e5c93a9ac0ffb8358726794fe7325724050000df8331da62d82f20"
+    },
+    "inputs": [],
+    "outputs": []
+   }
+  },
+  "context": {
+   "code": 200
+  }
+ },
+ "_note": "Real Zcash Testnet v7 transaction (zcash-digest-oracle vectors/testnet_pq.json), decoded as Zebra serializes v7 (zebra-rpc transaction.rs, main, 16 Dec 2026); transparent addresses re-encoded with Mainnet prefixes; height and time are placeholders. Not a Blockchair recording: Blockchair has no Zcash Testnet."
+}

@@ -7,7 +7,7 @@ const isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const list = (v) => (Array.isArray(v) ? v : []);
 const num = (v) => (typeof v === "number" ? v : 0);
 
-const KNOWN_KEYS = new Set(["txid", "authdigest", "size", "overwintered", "version", "versiongroupid", "locktime", "expiryheight", "hex", "vin", "vout", "vjoinsplit", "valueBalance", "valueBalanceZat", "vShieldedSpend", "vShieldedOutput", "orchard", "ironwood"]);
+const KNOWN_KEYS = new Set(["txid", "authdigest", "size", "overwintered", "version", "versiongroupid", "locktime", "expiryheight", "hex", "vin", "vout", "vjoinsplit", "valueBalance", "valueBalanceZat", "vShieldedSpend", "vShieldedOutput", "orchard", "ironwood", "pqvin", "pqvout", "valuePoolDeltas", "coinbase"]);
 
 function entry(response, txid) {
   if (!isObj(response) || !isObj(response.data)) return null;
@@ -47,6 +47,8 @@ export function readBlockchairTx(raw, dashboard, txid) {
       address: typeof addresses[0] === "string" ? addresses[0] : null,
     };
   });
+  // v7 (NU8): post-quantum outputs come after the legacy ones; Zebra numbers them on from the legacy outputs.
+  for (const o of list(t.pqvout).filter(isObj)) outputs.push({ n: num(o.n), scriptHex: "", valueZat: num(o.valueZat), address: null, pq: true });
 
   const pools = [];
   const saplingActions = list(t.vShieldedSpend).length + list(t.vShieldedOutput).length;
@@ -69,6 +71,6 @@ export function readBlockchairTx(raw, dashboard, txid) {
     pools,
     unknownBundles,
     sprout: list(t.vjoinsplit).length > 0,
-    coinbase: info.is_coinbase === true || list(t.vin).some((v) => isObj(v) && "coinbase" in v),
+    coinbase: info.is_coinbase === true || isObj(t.coinbase) || list(t.vin).some((v) => isObj(v) && "coinbase" in v),
   };
 }
