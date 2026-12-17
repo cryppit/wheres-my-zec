@@ -199,9 +199,10 @@ export function caseForTx({ txid, tx, thorchain, omni, now }) {
     return finish({ title: "The explorer has it but can't read it yet", evidence: "Unknown", lines: ["This can happen with a new transaction format after a network upgrade."], links: [explorer(txid)], next: { party: "you", text: "Try again later." } }, ref, now);
   }
   if (tx.height === null) {
-    const w = landingWords({ kind: "mempool" }, { addressGiven: false });
+    const w = landingWords({ kind: tx.unindexed ? "unindexed" : "mempool" }, { addressGiven: false });
     return finish({
-      title: w.title, evidence: "Reported", lines: w.lines, links: [explorer(txid)], next: { party: "nobody", text: "Wait for a block, then check again." },
+      title: w.title, evidence: tx.unindexed ? "Unknown" : "Reported", lines: w.lines, links: [explorer(txid)],
+      next: tx.unindexed ? { party: "you", text: "Check again later." } : { party: "nobody", text: "Wait for a block, then check again." },
       stops: [stop("Sent", ZEC_LOGO, "here", "reported"), stop("In a block", ZEC_LOGO, "ahead", "unknown")],
       parties: partiesFor("nobody"),
     }, ref, now);

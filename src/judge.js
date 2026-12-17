@@ -46,7 +46,7 @@ export function judge(tx, addr) {
   if (parts.length > 0) return { kind: "shielded", parts };
   if (unclear.length > 0) return { kind: "unclear", pools: unclear };
 
-  if (tx.height === null) return { kind: "mempool" };
+  if (tx.height === null) return tx.unindexed ? { kind: "unindexed" } : { kind: "mempool" };
   if (addr === null) {
     const pq = tx.outputs.filter((o) => o.pq).length;
     return { kind: "transparent-only", outputs: tx.outputs.length, ...(pq > 0 ? { pqOutputs: pq } : {}) };

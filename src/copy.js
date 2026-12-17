@@ -80,5 +80,7 @@ export function describe(v, ctx) {
         : { title: "A mining reward", lines: ["This is a mining reward (coinbase), not a withdrawal."] };
     case "mempool":
       return { title: "Not confirmed yet", lines: ["This transaction is still waiting for a block. Check again after it confirms; a Zcash block takes about 25 seconds since the NU7 upgrade."] };
+    case "unindexed":
+      return { title: "Not indexed by the explorer yet", lines: ["The explorer has this transaction but hasn't indexed it, so this page can't tell whether it's in a block yet. Explorers can fall behind after a network upgrade. Check again later."] };
   }
 }

@@ -72,5 +72,8 @@ export function readBlockchairTx(raw, dashboard, txid) {
     unknownBundles,
     sprout: list(t.vjoinsplit).length > 0,
     coinbase: info.is_coinbase === true || isObj(t.coinbase) || list(t.vin).some((v) => isObj(v) && "coinbase" in v),
+    // The explorer has the transaction but no index entry for it, so the page can't tell whether it is confirmed
+    // (Blockchair lists a mempool transaction with block_id -1). Seen on NU8 day, 17 Dec 2026.
+    ...(d ? {} : { unindexed: true }),
   };
 }

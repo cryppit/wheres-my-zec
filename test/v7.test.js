@@ -10,6 +10,7 @@ import { describe as words } from "../src/copy.js";
 import { judge } from "../src/judge.js";
 import { readBlockchairTx } from "../src/tx.js";
 import { edited, fixture } from "./fixtures.js";
+import { caseForTx } from "../src/case.js";
 
 const read = (f) => {
   const r = readBlockchairTx(f.raw, f.dashboard, f.txid);
@@ -65,5 +66,34 @@ describe("v7: coinbase", () => {
       delete dash.is_coinbase;
     });
     expect(read(f).coinbase).toBe(true);
+  });
+});
+
+describe("NU8 day: the explorer has the transaction but has not indexed its block", () => {
+  // Real: block 3,685,001, recorded while Blockchair's database was stuck at 3,684,999. Its raw endpoint decodes the
+  // transaction; its dashboard has no entry at all (a mempool transaction has one, with block_id -1).
+  it("reads it with no height and marks it unindexed", () => {
+    const tx = read(fixture("v7-mainnet-unindexed"));
+    expect(tx.height).toBeNull();
+    expect(tx.unindexed).toBe(true);
+  });
+
+  it("does not mark a mempool transaction (block_id -1) unindexed", () => {
+    const tx = read(edited("transparent-batch", (_raw, dash) => { dash.block_id = -1; }));
+    expect("unindexed" in tx).toBe(false);
+  });
+
+  it("does not say it is waiting for a block, since the page can't tell", () => {
+    const v = judge(read(fixture("v7-mainnet-unindexed")), null);
+    expect(v).toEqual({ kind: "unindexed" });
+    const c = words(v, { addressGiven: false });
+    expect(c.title).toBe("Not indexed by the explorer yet");
+    expect(c.lines.join(" ")).not.toMatch(/waiting for a block/);
+  });
+
+  it("gives the case the same words, not 'Not confirmed yet'", () => {
+    const f = fixture("v7-mainnet-unindexed");
+    const c = caseForTx({ txid: f.txid, tx: read(f), now: Date.parse("2026-12-17T04:30:00Z") });
+    expect(c.title).toBe("Not indexed by the explorer yet");
   });
 });

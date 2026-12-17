@@ -13,7 +13,7 @@ const all = [
   { kind: "shielded", parts: [{ pool: "unknown", amountZat: null, from: null }] },
   ironwood(16826521, "orchard"), { kind: "unclear", pools: ["orchard"] }, { kind: "transparent-only", outputs: 4 },
   { kind: "not-paid", reason: "no-match" }, { kind: "not-paid", reason: "pool-mismatch" }, { kind: "not-paid", reason: "transparent-address" },
-  { kind: "unsupported", reason: "sprout" }, { kind: "unsupported", reason: "coinbase" }, { kind: "mempool" },
+  { kind: "unsupported", reason: "sprout" }, { kind: "unsupported", reason: "coinbase" }, { kind: "mempool" }, { kind: "unindexed" },
 ];
 
 describe("formatZec", () => {
