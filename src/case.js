@@ -281,6 +281,7 @@ export function caseForAddress({ address, acceptance, now }) {
       `From a transparent wallet: ${advice.transparent.why}`,
       `From a shielded balance: ${advice.shielded.why}`,
       ...(info.kind === "p2sh" ? ["This is a t3 (P2SH) address. Some exchanges accept only t1 addresses, so check with them before giving it out."] : []),
+      ...(info.kind === "sapling" ? ["The table below was checked before NU8. Since NU8 (17 Dec 2026), a service that can pay a Sapling address can do so only from Sapling funds."] : []),
     ],
     services: { can, cant, unknown },
     next: { party: "you", text: "Give this address only to a service that can pay it." },

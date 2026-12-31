@@ -144,6 +144,14 @@ test("an address answer says what it is, who can pay it and who can't, with unkn
   assert.equal(c.next.party, "you");
 });
 
+test("for a Sapling address, the page says the services that can pay it can do so only from Sapling funds (NU8)", () => {
+  const zs = "zs1mrhc9y7jdh5r9ece8u5khgvj9kg0zgkxzdduyv0whkg7lkcrkx5xqem3e48avjq9wn2rukydkwn";
+  const c = caseForAddress({ address: readAddress(zs), acceptance, now: NOW });
+  assert.match(c.lines.join(" "), /only from Sapling funds/);
+  const t1 = caseForAddress({ address: readAddress("t1VmmGiyjVNeCjxDZzg7vZmd99WyzVby9yC"), acceptance, now: NOW });
+  assert.doesNotMatch(t1.lines.join(" "), /only from Sapling funds/);
+});
+
 test("an address with a typo is refused before anything else", () => {
   const bad = "t1VmmGiyjVNeCjxDZzg7vZmd99WyzVby9yD";
   const c = caseForAddress({ address: readAddress(bad), acceptance, now: NOW });

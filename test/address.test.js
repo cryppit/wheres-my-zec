@@ -78,11 +78,44 @@ test("one wrong character fails the checksum", () => {
   assert.equal(readAddress(bad).valid, false);
 });
 
-test("send advice: TEX is paid only from transparent funds, Sapling only from shielded", () => {
+test("send advice: TEX is paid only from transparent funds", () => {
   const tex = zcashSendAdvice(classifyZcashAddress(TEX));
   assert.equal(tex.transparent.can, "if-supported");
   assert.equal(tex.shielded.can, "no");
+});
+
+// Official zcash-test-vectors unified addresses (via zcash-send-guard's upstream/receiver_pools.json).
+const UA_SAPLING_T = "u1l8xunezsvhq8fgzfl7404m450nwnd76zshscn6nfys7vyz2ywyh4cc5daaq0c7q2su5lqfh23sp7fkf3kt27ve5948mzpfdvckzaect2jtte308mkwlycj2u0eac077wu70vqcetkxf"; // zcash-test-vectors unified_address #0
+const UA_SAPLING_ONLY = "u1sem2gcey0emntrvxyjv8hyhq0w5fr4sxaj3cppgrfqgg6laydh8m78gy2cw2p54zzak3alnnsx4xjuhazpkrfcd90wl0c7ldj6y095hh5j6j2evry9vg5jqp4dyqpwqeryu7pes4sxyyyqwn6egs5daxk4473v9xpgzrwv5n0tvs93nlj4xpphq4vs2w8um9ph7zkte08t7fa509mnrt9apuhr22xq34mp2svjnq6rvfn0hg6lkehxtlj39vgjxjlkjfhx8rw2f02ckq8k5szcxsnhkgr2cqlmf2udl2gqdqr5t6"; // zcash-test-vectors unified_address #21
+const UA_ORCHARD_T = "u1pg2aaph7jp8rpf6yhsza25722sg5fcn3vaca6ze27hqjw7jvvhhuxkpcg0ge9xh6drsgdkda8qjq5chpehkcpxf87rnjryjqwymdheptpvnljqqrjqzjwkc2ma6hcq666kgwfytxwac8eyex6ndgr6ezte66706e3vaqrd25dzvzkc69kw0jgywtd0cmq52q5lkw6uh7hyvzjse8ksx"; // zcash-test-vectors unified_address #3
+
+test("send advice after NU8: a Sapling address can only be paid from Sapling funds (ZIP 219)", () => {
   const zs = zcashSendAdvice(classifyZcashAddress(ZS));
   assert.equal(zs.transparent.can, "no");
-  assert.equal(zs.shielded.can, "yes");
+  assert.equal(zs.shielded.can, "if-supported");
+  assert.match(zs.shielded.why, /Sapling funds/);
+  assert.match(zs.next, /NU8/);
+});
+
+test("send advice after NU8: a Sapling + transparent unified address paid from other funds goes to its transparent receiver, in public (ZIP 316 as amended)", () => {
+  const a = zcashSendAdvice(classifyZcashAddress(UA_SAPLING_T));
+  assert.equal(a.transparent.can, "if-supported");
+  assert.equal(a.shielded.can, "yes");
+  assert.match(a.shielded.why, /transparent receiver/);
+  assert.match(a.shielded.why, /public/);
+  assert.match(a.shielded.why, /Sapling funds/);
+  assert.doesNotMatch(a.transparent.why + a.next, /must pay the Sapling/);
+});
+
+test("send advice after NU8: a Sapling-only unified address can only be paid from Sapling funds", () => {
+  const a = zcashSendAdvice(classifyZcashAddress(UA_SAPLING_ONLY));
+  assert.equal(a.transparent.can, "no");
+  assert.equal(a.shielded.can, "if-supported");
+  assert.match(a.shielded.why, /Sapling funds/);
+});
+
+test("send advice: a unified address with an Orchard receiver is paid shielded, into Ironwood", () => {
+  const a = zcashSendAdvice(classifyZcashAddress(UA_ORCHARD_T));
+  assert.equal(a.shielded.can, "yes");
+  assert.match(a.shielded.why, /Orchard/);
 });

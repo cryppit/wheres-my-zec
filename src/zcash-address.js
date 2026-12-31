@@ -419,6 +419,10 @@ export function describeZcashAddress(a) {
   }
 }
 
+// ZIP 219: since NU8 (Mainnet block 3,685,000, 17 Dec 2026) new Sapling notes can only be funded from Sapling notes.
+const SAPLING_ONLY_WHY =
+  "Only from Sapling funds. Since NU8 (December 2026), a Sapling receiver can't be paid from Orchard, Ironwood or transparent funds, which is what most wallets hold now. If your wallet refuses, ask the recipient for a unified address with an Orchard receiver.";
+
 /** Can a sender pay this address, from a transparent-only wallet or from a shielded balance, and what to do next. */
 export function zcashSendAdvice(a) {
   const no = (why) => ({ can: "no", why });
@@ -451,9 +455,9 @@ export function zcashSendAdvice(a) {
       };
     case "sapling":
       return {
-        next: "This is a shielded Sapling address: only a shielded wallet can send to it.",
-        transparent: no("No. A transparent-only wallet can't pay a shielded address; ask the recipient for a t-address."),
-        shielded: { can: "yes", why: "Yes, if your wallet supports Sapling (most shielded wallets do)." },
+        next: "This is a Sapling address. Since NU8 (December 2026) it can only be paid from Sapling funds, so ask the recipient for a unified address.",
+        transparent: no("No. Since NU8, transparent funds can't go into Sapling; ask the recipient for a unified address or a t-address."),
+        shielded: { can: "if-supported", why: SAPLING_ONLY_WHY },
       };
     case "sprout":
       return {
@@ -463,18 +467,34 @@ export function zcashSendAdvice(a) {
       };
     case "unified": {
       const r = a.receivers;
-      const shieldedReceiver = r.orchard ? "Orchard" : r.sapling ? "Sapling" : null;
-      const shielded = shieldedReceiver ? { can: "yes", why: `Yes: it pays the ${shieldedReceiver} receiver.` } : { can: "yes", why: publicly };
-      if (r.p2pkh || r.p2sh) {
+      const transparentReceiver = r.p2pkh || r.p2sh;
+      // ZIP 316 (amended 29 Dec 2026): a sender skips any receiver another rule forbids it to pay, then uses the most
+      // preferred one left. Since NU8, ZIP 219 lets only Sapling funds pay a Sapling receiver, so without an Orchard
+      // receiver, Orchard, Ironwood or transparent funds go to the transparent receiver, in public.
+      const saplingFirst = r.sapling && !r.orchard;
+      const shielded = r.orchard
+        ? { can: "yes", why: "Yes: it pays the Orchard receiver (into the Ironwood pool)." }
+        : saplingFirst && transparentReceiver
+          ? { can: "yes", why: "Yes, but only Sapling funds pay its Sapling receiver. From Orchard, Ironwood or transparent funds a wallet that follows ZIP 316 pays its transparent receiver instead, so the payment and the amount become public; some wallets refuse instead. To keep it private, ask the recipient for a unified address with an Orchard receiver." }
+          : saplingFirst
+            ? { can: "if-supported", why: SAPLING_ONLY_WHY }
+            : { can: "yes", why: publicly };
+      if (transparentReceiver) {
         return {
-          next: "This unified address has a transparent receiver, so a transparent wallet that reads unified addresses can pay it.",
-          transparent: { can: "if-supported", why: "Yes, if your wallet reads unified addresses (ZIP 316): it pays the transparent receiver. If it doesn't, ask the recipient for their t-address." },
+          next: saplingFirst
+            ? "This unified address has Sapling and transparent receivers but no Orchard receiver. Since NU8 only Sapling funds pay it privately; from any other funds it is paid at its transparent receiver, in public."
+            : "This unified address has a transparent receiver, so a transparent wallet that reads unified addresses can pay it.",
+          transparent: { can: "if-supported", why: "Yes, if your wallet reads unified addresses (ZIP 316): it pays the transparent receiver, in public. If it doesn't, ask the recipient for their t-address." },
           shielded,
         };
       }
       return {
-        next: "This unified address has no transparent receiver.",
-        transparent: no("No. A transparent-only wallet can't pay it; ask the recipient for a t-address, or send from a shielded wallet."),
+        next: saplingFirst
+          ? "This unified address has only a Sapling receiver. Since NU8 (December 2026) it can only be paid from Sapling funds, so ask the recipient for a new unified address."
+          : "This unified address has no transparent receiver.",
+        transparent: no(saplingFirst
+          ? "No. Since NU8, transparent funds can't go into Sapling; ask the recipient for a new unified address."
+          : "No. A transparent-only wallet can't pay it; ask the recipient for a t-address, or send from a shielded wallet."),
         shielded,
       };
     }
